@@ -1,0 +1,27 @@
+databases:
+  - name: omnix-db
+    plan: free
+    databaseName: omnix
+    user: omnix
+
+services:
+  - type: web
+    name: omnix-exam-platform
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: omnix-db
+          property: connectionString
+      - key: OMNIX_SESSION_SECRET
+        generateValue: true
+      - key: OMNIX_COOKIE_SECURE
+        value: "true"
+      - key: OMNIX_ADMIN_EMAIL
+        value: admin@omnix.local
+      - key: OMNIX_ADMIN_PASSWORD
+        sync: false

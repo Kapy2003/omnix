@@ -1,0 +1,11 @@
+version: 1.0
+runtime: python311
+build:
+  commands:
+    build:
+      - pip3 install --no-cache-dir --target ./_deps -r requirements.txt
+run:
+  runtime-version: 3.11.x
+  command: PYTHONPATH=./_deps python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 1
+  network:
+    port: 8000
