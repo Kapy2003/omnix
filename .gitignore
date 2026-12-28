@@ -1,5 +1,4 @@
 .venv/
-_deps/
 __pycache__/
 *.pyc
 *.db
